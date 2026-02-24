@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CÀY CHUỖI · HIỆU ỨNG LỬA TÍM · MẬT KHẨU</title>
+    <title>CÀY CHUỖI · VIP · LỬA TÍM</title>
     <style>
         * {
             margin: 0;
@@ -119,8 +119,37 @@
             color: #ffd966;
         }
 
-        /* ĐĂNG KÝ */
-        .register-section {
+        /* Tab chuyển đổi Đăng ký / Đăng nhập */
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            background: rgba(30, 15, 50, 0.7);
+            border: 2px solid #9d4eff;
+            border-radius: 40px;
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 900;
+            color: #b0c0ff;
+            cursor: pointer;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .auth-tab.active {
+            background: #9d4eff;
+            color: white;
+            box-shadow: 0 0 30px #9d4eff;
+            border-color: gold;
+        }
+
+        /* Form đăng ký / đăng nhập */
+        .auth-section {
             background: rgba(30, 15, 50, 0.8);
             backdrop-filter: blur(10px);
             border-radius: 50px;
@@ -130,7 +159,7 @@
             box-shadow: 0 0 30px #9d4eff;
         }
 
-        .register-title {
+        .auth-title {
             font-size: 22px;
             font-weight: 900;
             margin-bottom: 18px;
@@ -141,7 +170,7 @@
             text-shadow: 0 0 20px #9d4eff;
         }
 
-        .register-box {
+        .auth-box {
             background: #1a0f2a;
             border-radius: 40px;
             padding: 30px;
@@ -149,7 +178,7 @@
             text-align: center;
         }
 
-        .register-box input {
+        .auth-box input {
             width: 100%;
             background: #2a1f4a;
             border: 3px solid #9d4eff;
@@ -163,7 +192,7 @@
             text-align: center;
         }
 
-        .register-box input:focus {
+        .auth-box input:focus {
             border-color: gold;
             box-shadow: 0 0 30px gold;
         }
@@ -180,6 +209,7 @@
             box-shadow: 0 8px 0 #b26f00, 0 0 20px gold;
             transition: 0.1s;
             border: 2px solid white;
+            width: 100%;
         }
 
         .btn:active {
@@ -533,32 +563,15 @@
             text-shadow: 0 0 10px #9d4eff;
         }
 
-        /* Mật khẩu */
-        .password-container {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .password-container input {
-            flex: 1;
-            background: #2a1f4a;
-            border: 3px solid #9d4eff;
-            border-radius: 60px;
-            padding: 12px 16px;
-            font-size: 16px;
+        .logout-btn {
+            background: #4a1e4a;
+            border: 2px solid #ff5e9e;
             color: white;
-            outline: none;
-        }
-
-        .login-section {
-            background: rgba(30, 15, 50, 0.7);
-            backdrop-filter: blur(10px);
+            padding: 10px;
             border-radius: 40px;
-            padding: 16px;
-            margin: 10px 0;
-            border: 2px solid gold;
-            display: none;
+            margin-top: 10px;
+            cursor: pointer;
+            text-align: center;
         }
     </style>
 </head>
@@ -569,25 +582,31 @@
             <div class="avatar">👑</div>
             <div class="name">
                 <h1>CÀY CHUỖI</h1>
-                <div class="class">VIP · LỬA TÍM · MẬT KHẨU</div>
+                <div class="class">VIP · LỬA TÍM</div>
             </div>
         </div>
 
-        <!-- ĐĂNG KÝ TÀI KHOẢN -->
-        <div class="register-section" id="registerSection">
-            <div class="register-title">🔰 TẠO TÀI KHOẢN</div>
-            <div class="register-box">
-                <input type="text" id="username" placeholder="Tên tài khoản..." maxlength="20">
-                <input type="password" id="password" placeholder="Mật khẩu...">
-                <input type="password" id="confirmPassword" placeholder="Nhập lại mật khẩu...">
-                <button class="btn purple" id="registerBtn">🔰 TẠO TÀI KHOẢN</button>
+        <!-- Tab chuyển đổi -->
+        <div class="auth-tabs">
+            <div class="auth-tab active" id="registerTab">📝 ĐĂNG KÝ</div>
+            <div class="auth-tab" id="loginTab">🔑 ĐĂNG NHẬP</div>
+        </div>
+
+        <!-- Form ĐĂNG KÝ -->
+        <div class="auth-section" id="registerSection">
+            <div class="auth-title">🔰 TẠO TÀI KHOẢN MỚI</div>
+            <div class="auth-box">
+                <input type="text" id="regUsername" placeholder="Tên tài khoản..." maxlength="20">
+                <input type="password" id="regPassword" placeholder="Mật khẩu...">
+                <input type="password" id="regConfirmPassword" placeholder="Nhập lại mật khẩu...">
+                <button class="btn purple" id="registerBtn">🔰 ĐĂNG KÝ</button>
             </div>
         </div>
 
-        <!-- ĐĂNG NHẬP -->
-        <div class="login-section" id="loginSection">
-            <div class="register-title">🔑 ĐĂNG NHẬP</div>
-            <div class="register-box">
+        <!-- Form ĐĂNG NHẬP -->
+        <div class="auth-section" id="loginSection" style="display: none;">
+            <div class="auth-title">🔑 ĐĂNG NHẬP</div>
+            <div class="auth-box">
                 <input type="text" id="loginUsername" placeholder="Tên tài khoản...">
                 <input type="password" id="loginPassword" placeholder="Mật khẩu...">
                 <button class="btn purple" id="loginBtn">🔑 ĐĂNG NHẬP</button>
@@ -596,6 +615,9 @@
 
         <!-- MAIN APP -->
         <div id="mainApp">
+            <!-- Nút đăng xuất -->
+            <div class="logout-btn" id="logoutBtn">🚪 ĐĂNG XUẤT</div>
+
             <!-- Tên và streak với hiệu ứng lửa tím -->
             <div class="streak-name">
                 <span class="user-name-display" id="userNameDisplay">---</span>
@@ -700,7 +722,7 @@
             </div>
 
             <div class="footer-note">
-                ✨ Mốc 50: Lửa tím tự động | Mốc 100: +5000 EXP
+                ✨ Mốc 50: Lửa tím | Mốc 100: 5000 EXP + 5000💎
             </div>
         </div>
     </div>
@@ -776,20 +798,25 @@
             }
 
             // DOM
+            const registerTab = document.getElementById('registerTab');
+            const loginTab = document.getElementById('loginTab');
             const registerSection = document.getElementById('registerSection');
             const loginSection = document.getElementById('loginSection');
             const mainApp = document.getElementById('mainApp');
             
             // Register
-            const username = document.getElementById('username');
-            const password = document.getElementById('password');
-            const confirmPassword = document.getElementById('confirmPassword');
+            const regUsername = document.getElementById('regUsername');
+            const regPassword = document.getElementById('regPassword');
+            const regConfirmPassword = document.getElementById('regConfirmPassword');
             const registerBtn = document.getElementById('registerBtn');
             
             // Login
             const loginUsername = document.getElementById('loginUsername');
             const loginPassword = document.getElementById('loginPassword');
             const loginBtn = document.getElementById('loginBtn');
+            
+            // Logout
+            const logoutBtn = document.getElementById('logoutBtn');
             
             // Main
             const userNameDisplay = document.getElementById('userNameDisplay');
@@ -805,17 +832,32 @@
             const warningMsg = document.getElementById('warningMsg');
             const subjectItems = document.querySelectorAll('.subject');
 
-            // Kiểm tra localStorage
+            // Load dữ liệu từ localStorage
             const savedAccounts = localStorage.getItem('accounts');
             if (savedAccounts) {
                 accounts = JSON.parse(savedAccounts);
             }
 
+            // Tab chuyển đổi
+            registerTab.addEventListener('click', () => {
+                registerTab.classList.add('active');
+                loginTab.classList.remove('active');
+                registerSection.style.display = 'block';
+                loginSection.style.display = 'none';
+            });
+
+            loginTab.addEventListener('click', () => {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                loginSection.style.display = 'block';
+                registerSection.style.display = 'none';
+            });
+
             // ĐĂNG KÝ
             registerBtn.addEventListener('click', () => {
-                const name = username.value.trim();
-                const pwd = password.value;
-                const confirm = confirmPassword.value;
+                const name = regUsername.value.trim();
+                const pwd = regPassword.value;
+                const confirm = regConfirmPassword.value;
 
                 if (!name || name.length < 3) {
                     alert('Tên phải có ít nhất 3 ký tự');
@@ -837,9 +879,15 @@
                 accounts[name] = createNewAccount(name, pwd);
                 localStorage.setItem('accounts', JSON.stringify(accounts));
                 
-                alert('Đăng ký thành công! Vui lòng đăng nhập');
-                registerSection.style.display = 'none';
-                loginSection.style.display = 'block';
+                alert('Đăng ký thành công! Mời bạn đăng nhập');
+                
+                // Chuyển sang tab đăng nhập
+                loginTab.click();
+                
+                // Xóa form đăng ký
+                regUsername.value = '';
+                regPassword.value = '';
+                regConfirmPassword.value = '';
             });
 
             // ĐĂNG NHẬP
@@ -857,18 +905,47 @@
                 }
 
                 currentUser = name;
+                
+                // Ẩn các phần auth
+                registerTab.style.display = 'none';
+                loginTab.style.display = 'none';
+                registerSection.style.display = 'none';
                 loginSection.style.display = 'none';
+                
+                // Hiện main app
                 mainApp.style.display = 'block';
                 
                 userNameDisplay.textContent = name;
                 
-                // Kiểm tra lửa tím từ inventory
+                // Kiểm tra lửa tím
                 if (accounts[name].inventory.includes('purplefire') || accounts[name].streak >= 50) {
                     accounts[name].purpleFire = true;
                     fireIcon.classList.add('purple');
                 }
                 
                 updateUI();
+            });
+
+            // ĐĂNG XUẤT
+            logoutBtn.addEventListener('click', () => {
+                currentUser = null;
+                
+                // Hiện lại phần auth
+                registerTab.style.display = 'block';
+                loginTab.style.display = 'block';
+                registerSection.style.display = 'block';
+                loginSection.style.display = 'none';
+                
+                // Ẩn main app
+                mainApp.style.display = 'none';
+                
+                // Reset active tab
+                registerTab.classList.add('active');
+                loginTab.classList.remove('active');
+                
+                // Xóa form login
+                loginUsername.value = '';
+                loginPassword.value = '';
             });
 
             // SHOP
@@ -966,7 +1043,7 @@
                     user.exp += 10;
                     user.diamonds += 5;
                     
-                    // Kiểm tra quà
+                    // Kiểm tra quà theo streak
                     streakRewards.forEach(reward => {
                         if (user.streak === reward.day) {
                             user.exp += reward.exp;
@@ -1024,7 +1101,7 @@
                     }
                 });
                 
-                // Milestone
+                // Hiển thị quà streak
                 const achieved = streakRewards.filter(r => r.day <= user.streak).pop();
                 if (achieved) {
                     milestoneBox.innerHTML = `
@@ -1065,6 +1142,8 @@
                         user.subjects = { toan: false, van: false, anh: false, khtn: false };
                         user.todayCompleted = false;
                         user.lastDate = today;
+                        
+                        localStorage.setItem('accounts', JSON.stringify(accounts));
                     }
                     
                     updateUI();
